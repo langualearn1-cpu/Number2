@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Reading &amp; Unit 2 Lifestyles | تمرين تفاعلي وتقرير مستوى الطالب</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (Arabic) + Nunito & Fredoka (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --teal-main: #206a82;
+      --teal-dark: #164e61;
+      --crimson-badge: #a93b45;
+      --paper-bg: #f4f8fa;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(32, 106, 130, 0.08) 0%, transparent 26%),
+        radial-gradient(circle at 92% 12%, rgba(169, 59, 69, 0.06) 0%, transparent 24%),
+        radial-gradient(#d6e4ea 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .font-en {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .font-en-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Section Crimson Circle Badge matching textbook */
+    .badge-letter {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #b8424d, #922c36);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(169, 59, 69, 0.28);
+    }
+
+    /* Reading Passage Warm Card matching textbook */
+    .reading-card {
+      background: linear-gradient(180deg, #fdf6f0 0%, #fcf1e8 100%);
+      border: 2px solid #d9956b;
+      border-radius: 20px;
+    }
+
+    /* Dashed Teal Word Bank matching textbook */
+    .word-bank {
+      border: 2px dashed #4a8ba1;
+      background: linear-gradient(180deg, #f8fcfd 0%, #eff7fa 100%);
+      border-radius: 16px;
+    }
+
+    /* Draggable Word Chips */
+    .drag-chip {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .drag-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(32, 106, 130, 0.18);
+    }
+
+    .drag-chip:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    .drag-chip.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+
+    .drag-chip.is-selected {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0369a1 !important;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.3);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Drop Slots */
+    .drop-slot {
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .drop-slot.drag-over {
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+    }
+
+    .drop-slot.slot-filled {
+      border-style: solid;
+      border-color: #206a82;
+      background-color: #edf7fa;
+    }
+
+    /* Graded Visual States */
+    .state-correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #14532d !important;
+    }
+
+    .state-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Textbook text inputs */
+    .grammar-input {
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .grammar-input:focus {
+      outline: none;
+      border-color: #206a82;
+      box-shadow: 0 0 0 3px rgba(32, 106, 130, 0.15);
+    }
+
+    /* True/False Toggle Buttons */
+    .tf-btn {
+      transition: all 0.16s ease;
+    }
+
+    .tf-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Word Order Tiles (Section I) */
+    .order-tile {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .order-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(32, 106, 130, 0.18);
+    }
+
+    /* Hint & Instant Feedback Styling */
+    .hint-btn {
+      transition: all 0.16s ease;
+    }
+
+    .hint-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .hint-box,
+    .feedback-banner {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <canvas id="confetti-canvas" class="no-print"></canvas>
+
+  <!-- ==================== STICKY TOP CONTROL BAR ==================== -->
+  <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Live Progress & Timer -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-1.5 bg-[#edf7fa] border border-[#b4d6e2] rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold text-[#164e61]">
+          <span>📋 المنجز:</span>
+          <span id="progress-counter" class="font-en text-sm sm:text-base">0 / 33</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-700">
+          <span>⏱️</span>
+          <span id="timer-display" class="font-en">00:00</span>
+        </div>
+        <div id="navbar-score-badge" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold text-emerald-800">
+          <span>🏆 الدرجة:</span>
+          <span id="navbar-score-text" class="font-en">0 / 33</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="gradeAll()"
+          class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm active:scale-95 transition">
+          <span>📊</span>
+          <span>تصحيح وعرض التقرير</span>
+        </button>
+
+        <button onclick="toggleModelAnswers()" id="btn-answers"
+          class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-95 transition">
+          <span>🔑</span>
+          <span id="answers-btn-text">الإجابات النموذجية</span>
+        </button>
+
+        <button onclick="toggleInstantFeedback()" id="btn-feedback-mode"
+          class="inline-flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-95 transition">
+          <span>💡</span>
+          <span id="feedback-mode-text">التغذية الفورية: مفعّلة</span>
+        </button>
+
+        <button onclick="openResetModal()"
+          class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl active:scale-95 transition">
+          <span>🔄</span>
+          <span>إعادة</span>
+        </button>
+
+        <button onclick="toggleSound()" id="btn-sound" title="تشغيل/كتم الصوت"
+          class="inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-xl transition">
+          🔊
+        </button>
+
+        <button onclick="window.print()"
+          class="inline-flex items-center gap-1.5 bg-[#206a82] hover:bg-[#164e61] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition">
+          <span>🖨️</span>
+          <span class="hidden sm:inline">طباعة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-l from-[#206a82] via-teal-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSHEET CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- STUDENT METADATA & UNIT NAVIGATION CARD -->
+    <header class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#1c5f75] via-[#206a82] to-[#2c7f99] text-white px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2" dir="ltr">
+        <div>
+          <h1 class="font-en-display text-2xl sm:text-3xl font-bold tracking-wide flex flex-wrap items-center gap-2">
+            <span>Unit 1 Reading &amp; Writing</span>
+            <span class="opacity-60">+</span>
+            <span>Unit 2 Lifestyles</span>
+          </h1>
+          <p class="text-sky-100 text-xs sm:text-sm font-semibold mt-0.5" dir="rtl">
+            تمرين تفاعلي شامل (القراءة والكتابة + المفردات والسحب والإفلات) مع تغذية راجعة فورية وتقرير مستوى الطالب
+          </p>
+        </div>
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-en font-bold shrink-0">
+          33 Questions • Interactive
+        </div>
+      </div>
+
+      <!-- Student Metadata Form -->
+      <div class="px-5 sm:px-8 py-4 bg-[#f8fbfd] border-t border-slate-100 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="flex items-center gap-2">
+            <label for="student-name" class="font-bold text-slate-700 whitespace-nowrap">اسم الطالب/ـة:</label>
+            <input id="student-name" type="text" placeholder="اكتب اسمك هنا..."
+              class="w-full bg-white border border-slate-300 focus:border-[#206a82] outline-none rounded-xl px-3 py-1.5 font-semibold text-slate-800" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="student-class" class="font-bold text-slate-700 whitespace-nowrap">الصف / الفصل:</label>
+            <input id="student-class" type="text" placeholder="مثال: السادس / أ"
+              class="w-full bg-white border border-slate-300 focus:border-[#206a82] outline-none rounded-xl px-3 py-1.5 font-semibold text-slate-800" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700 whitespace-nowrap">التنقل السريع:</span>
+            <div class="no-print flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="filterUnit('all')" id="tab-all"
+                class="unit-tab text-xs font-bold px-2.5 py-1.5 rounded-lg bg-[#206a82] text-white transition">الكل</button>
+              <button type="button" onclick="filterUnit('unit1')" id="tab-unit1"
+                class="unit-tab text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 hover:bg-slate-300/80 transition">Unit 1 (G-I)</button>
+              <button type="button" onclick="filterUnit('unit2')" id="tab-unit2"
+                class="unit-tab text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 hover:bg-slate-300/80 transition">Unit 2 (A-C)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         PART 1: UNIT 1 · READING & WRITING (G, H, I)
+         ====================================================================== -->
+    <div id="wrapper-unit1" class="space-y-6">
+
+      <!-- Unit 1 Sub-Banner -->
+      <div class="bg-gradient-to-r from-[#1d6379] to-[#2b7b94] text-white rounded-2xl px-5 sm:px-7 py-3.5 shadow-sm flex items-center justify-between gap-2" dir="ltr">
+        <div class="font-en-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+          <span>Unit 1</span>
+          <span class="opacity-60">·</span>
+          <span>Reading &amp; Writing</span>
+        </div>
+        <span class="text-xs sm:text-sm font-en font-bold bg-white/15 px-3 py-1 rounded-lg border border-white/20">Reading for detail</span>
+      </div>
+
+      <!-- READING PASSAGE BOX: LIFE IN THE DESERT -->
+      <article class="print-card reading-card p-5 sm:p-7 shadow-sm" dir="ltr">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-en-display text-xl sm:text-2xl font-bold text-[#b85a26] flex items-center gap-2">
+            <span>🏜️</span>
+            <span>Life in the Desert</span>
+          </h2>
+          <span class="text-xs font-bold bg-white/80 text-[#9c4c20] border border-[#e3b18e] px-3 py-1 rounded-full" dir="rtl">
+            اقرأ النص بعناية ثم أجب عن الأسئلة (G و H)
+          </span>
+        </div>
+        <p class="font-en text-[15px] sm:text-base leading-8 text-slate-800 font-semibold">
+          The desert is a hot, dry place, but many creatures live there. Camels are the most famous desert
+          animals. They are strong and quiet, and they can go on long journeys without water. Camels are
+          looked after by farmers, and their milk is drunk by many families. At night, the desert is cooler.
+          Small insects and beetles come out of the sand, and they are eaten by birds and lizards. High in the
+          sky, you can see eagles. An eagle's nest is built on a high rock, where its eggs are safe. Some desert
+          animals are in danger. That is why many animals are protected in special parks, where people can't
+          hunt them.
+        </p>
+      </article>
+
+      <!-- SECTION G: ANSWER THE QUESTIONS -->
+      <section id="sec-G" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">G</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Answer the questions.</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">اختر الإجابة الصحيحة لكل سؤال من الخيارات المتعددة بناءً على نص القراءة</p>
+            </div>
+          </div>
+          <span id="badge-score-G" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">4 درجات</span>
+        </div>
+
+        <div id="list-G" dir="ltr" class="space-y-3.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION H: WRITE TRUE OR FALSE -->
+      <section id="sec-H" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">H</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Write ✔ (True) or ✘ (False).</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">اختر صح (✔ True) أو خطأ (✘ False) لكل جملة بناءً على النص</p>
+            </div>
+          </div>
+          <span id="badge-score-H" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">4 درجات</span>
+        </div>
+
+        <div id="list-H" dir="ltr" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION I: PUT THE WORDS IN ORDER -->
+      <section id="sec-I" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">I</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Put the words in order to make sentences.</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">انقر على الكلمات بالترتيب الصحيح (أو اسحبها) لتكوين جملة إنجليزية سليمة</p>
+            </div>
+          </div>
+          <span id="badge-score-I" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">3 درجات</span>
+        </div>
+
+        <div id="list-I" dir="ltr" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================================
+         PART 2: UNIT 2 · LIFESTYLES (A, B, C)
+         ====================================================================== -->
+    <div id="wrapper-unit2" class="space-y-6 pt-2">
+
+      <!-- Unit 2 Sub-Banner -->
+      <div class="bg-gradient-to-r from-[#1d6379] to-[#2b7b94] text-white rounded-2xl px-5 sm:px-7 py-3.5 shadow-sm flex items-center justify-between gap-2" dir="ltr">
+        <div class="font-en-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+          <span>Unit 2</span>
+          <span class="opacity-60">·</span>
+          <span>Lifestyles</span>
+        </div>
+        <span class="text-xs sm:text-sm font-en font-bold bg-white/15 px-3 py-1 rounded-lg border border-white/20">Student's Book pp. 22–33</span>
+      </div>
+
+      <!-- SECTION A: LOOK AND WRITE (UNIT 2 PICTURES + DRAG/DROP) -->
+      <section id="sec-A" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">A</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Look and write.</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">اسحب الكلمة الصحيحة وضعها تحت الصورة المناسبة (أو انقر على الكلمة ثم الصندوق)</p>
+            </div>
+          </div>
+          <span id="badge-score-A" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">8 درجات</span>
+        </div>
+
+        <!-- Word Bank A -->
+        <div id="bank-A" dir="ltr"
+          class="word-bank p-3.5 mb-5 flex flex-wrap items-center justify-center gap-2.5 min-h-[58px]"
+          ondragover="handleBankDragOver(event)" ondrop="handleBankDrop(event, 'A')">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- 8 Illustrated Cards Grid -->
+        <div id="grid-A" dir="ltr" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION B: MATCH WORD TO MEANING (UNIT 2 DRAG & DROP) -->
+      <section id="sec-B" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">B</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Match the word to its meaning.</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">وصل الكلمة بالجملة المناسبة عبر سحب الكلمة وإفلاتها أمام معناها الصحيح</p>
+            </div>
+          </div>
+          <span id="badge-score-B" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">6 درجات</span>
+        </div>
+
+        <!-- Word Bank B -->
+        <div id="bank-B" dir="ltr"
+          class="word-bank p-3.5 mb-5 flex flex-wrap items-center justify-center gap-2.5 min-h-[58px]"
+          ondragover="handleBankDragOver(event)" ondrop="handleBankDrop(event, 'B')">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Meanings Drop Rows -->
+        <div id="list-B" dir="ltr" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION C: COMPLETE WITH WORDS FROM BOX (UNIT 2) -->
+      <section id="sec-C" class="print-card bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3" dir="ltr">
+            <span class="badge-letter">C</span>
+            <div>
+              <h2 class="font-en text-lg sm:text-xl font-extrabold text-[#a93b45]">Complete with the words from the box.</h2>
+              <p class="text-xs text-slate-500 font-bold" dir="rtl">اسحب الكلمة المناسبة من الصندوق وضعها في الفراغ الصحيح داخل الجملة</p>
+            </div>
+          </div>
+          <span id="badge-score-C" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">8 درجات</span>
+        </div>
+
+        <!-- Word Bank C -->
+        <div id="bank-C" dir="ltr"
+          class="word-bank p-3.5 mb-5 flex flex-wrap items-center justify-center gap-2.5 min-h-[58px]"
+          ondragover="handleBankDragOver(event)" ondrop="handleBankDrop(event, 'C')">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Sentences with Inline Drop Blanks -->
+        <div id="list-C" dir="ltr" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== SUBMIT & GENERATE REPORT CTA ==================== -->
+    <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <button onclick="gradeAll()"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#206a82] via-teal-600 to-emerald-600 hover:brightness-110 text-white font-extrabold text-base px-8 py-3.5 rounded-2xl shadow-lg active:scale-95 transition">
+        <span>📊</span>
+        <span>اعتماد الإجابات وإصدار تقرير مستوى الطالب</span>
+      </button>
+    </div>
+
+    <!-- ==================== DETAILED STUDENT PERFORMANCE REPORT ==================== -->
+    <section id="student-report-section" class="hidden print-card bg-white rounded-3xl shadow-xl border-2 border-[#206a82]/30 overflow-hidden">
+      <!-- Report Header -->
+      <div class="bg-gradient-to-l from-[#184f61] via-[#206a82] to-[#2c7d96] text-white px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold bg-white/15 px-3 py-1 rounded-full mb-1.5">
+            <span>🎓</span>
+            <span>تقرير تشخيصي شامل لأداء الطالب</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black">تقرير مستوى الطالب — Unit 1 &amp; Unit 2</h2>
+        </div>
+        <div id="report-level-pill" class="bg-white text-[#184f61] font-black px-5 py-2.5 rounded-2xl shadow-md text-center">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-6">
+        <!-- Student Info & KPI Summary Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">اسم الطالب / الفصل</div>
+            <div id="rep-student-info" class="text-base font-extrabold text-slate-800 mt-1">—</div>
+            <div id="rep-date" class="text-xs text-slate-500 mt-1 font-en"></div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-emerald-700">الدرجة الإجمالية</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="rep-total-score" class="font-en-display text-3xl font-bold text-emerald-700" dir="ltr">0 / 33</span>
+              <span id="rep-percent" class="text-sm font-black text-emerald-600">(0%)</span>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-sky-700">التقدير والمستوى</div>
+            <div id="rep-grade-label" class="text-xl font-black text-sky-900 mt-1">—</div>
+            <div id="rep-grade-en" class="text-xs font-en font-bold text-sky-700"></div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-amber-800">زمن الإنجاز والتلميحات</div>
+            <div id="rep-time" class="font-en-display text-2xl font-bold text-amber-900 mt-1">00:00</div>
+            <div id="rep-hints" class="text-xs text-amber-900 font-extrabold mt-1 bg-amber-100/80 inline-block px-2 py-0.5 rounded-lg">💡 التلميحات المستخدمة: 0</div>
+          </div>
+        </div>
+
+        <!-- Skill-by-Skill Breakdown -->
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+            <span>📈</span>
+            <span>تحليل الأداء حسب المهارات والأسئلة (Unit 1: G–I • Unit 2: A–C)</span>
+          </h3>
+          <div id="rep-skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Pedagogical Feedback: Strengths & Recommendations -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+            <h4 class="font-extrabold text-emerald-900 mb-2 flex items-center gap-2">
+              <span>🌟</span>
+              <span>نقاط القوة والإتقان</span>
+            </h4>
+            <ul id="rep-strengths" class="space-y-1.5 text-sm font-semibold text-emerald-900/90 list-disc list-inside">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5">
+            <h4 class="font-extrabold text-amber-900 mb-2 flex items-center gap-2">
+              <span>🎯</span>
+              <span>التوصيات ومجالات التحسين</span>
+            </h4>
+            <ul id="rep-recommendations" class="space-y-1.5 text-sm font-semibold text-amber-950/90 list-disc list-inside">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Report Footer Actions -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <p class="text-xs text-slate-500 font-bold">
+            يمكنك طباعة هذا التقرير مباشرة أو حفظه بصيغة PDF لمشاركته مع المعلم أو ولي الأمر.
+          </p>
+          <div class="flex items-center gap-2.5">
+            <button onclick="window.print()"
+              class="inline-flex items-center gap-1.5 bg-[#206a82] hover:bg-[#164e61] text-white font-bold text-sm px-4 py-2 rounded-xl transition">
+              <span>🖨️</span>
+              <span>طباعة التقرير</span>
+            </button>
+            <button onclick="openResetModal()"
+              class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2 rounded-xl transition">
+              <span>🔄</span>
+              <span>إعادة المحاولة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RESET MODAL (No confirm()) ==================== -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-rose-200 text-center">
+      <div class="text-5xl mb-2">🔄</div>
+      <h3 class="text-xl font-extrabold text-slate-800 mb-1.5">إعادة تعيين التمرين؟</h3>
+      <p class="text-sm text-slate-600 mb-5">سيتم مسح جميع إجاباتك وإعادة العداد الزمني للبدء من جديد.</p>
+      <div class="flex items-center gap-3">
+        <button onclick="confirmReset()"
+          class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، ابدأ من جديد
+        </button>
+        <button onclick="closeResetModal()"
+          class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-xl"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+       1. CUSTOM CRISP INLINE SVG ILLUSTRATIONS FOR UNIT 2 QUESTION A (8 IMAGES)
+       ===================================================================== */
+    const ILLUSTRATIONS = {
+      soap: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Soap">
+          <!-- Bubbles -->
+          <circle cx="24" cy="24" r="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+          <circle cx="96" cy="22" r="5" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+          <circle cx="90" cy="68" r="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+          <!-- Soap Bar 3D Shadow -->
+          <rect x="24" y="34" width="72" height="36" rx="16" transform="rotate(10 60 52)" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+          <!-- Soap Bar Top -->
+          <rect x="24" y="28" width="72" height="34" rx="15" transform="rotate(10 60 45)" fill="#fecdd3" stroke="#f43f5e" stroke-width="2"/>
+          <!-- Inner Emboss -->
+          <rect x="35" y="36" width="50" height="18" rx="9" transform="rotate(10 60 45)" fill="none" stroke="#fb7185" stroke-width="1.8" opacity="0.8"/>
+          <path d="M40 36 Q55 34 68 38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.75"/>
+        </svg>`,
+      pizza: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Pizza">
+          <!-- Outer Crust -->
+          <circle cx="60" cy="45" r="34" fill="#f59e0b" stroke="#b45309" stroke-width="2.4"/>
+          <!-- Cheese Layer -->
+          <circle cx="60" cy="45" r="28" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+          <!-- Slice Cut Lines -->
+          <line x1="60" y1="17" x2="60" y2="73" stroke="#d97706" stroke-width="1.2" opacity="0.45"/>
+          <line x1="32" y1="45" x2="88" y2="45" stroke="#d97706" stroke-width="1.2" opacity="0.45"/>
+          <line x1="40" y1="25" x2="80" y2="65" stroke="#d97706" stroke-width="1.2" opacity="0.45"/>
+          <line x1="80" y1="25" x2="40" y2="65" stroke="#d97706" stroke-width="1.2" opacity="0.45"/>
+          <!-- Pepperoni Slices -->
+          <circle cx="48" cy="34" r="4.5" fill="#dc2626"/>
+          <circle cx="71" cy="33" r="4.5" fill="#dc2626"/>
+          <circle cx="45" cy="54" r="4.5" fill="#dc2626"/>
+          <circle cx="72" cy="55" r="4.5" fill="#dc2626"/>
+          <circle cx="60" cy="45" r="4.5" fill="#dc2626"/>
+          <circle cx="58" cy="25" r="3.5" fill="#dc2626"/>
+          <circle cx="59" cy="64" r="3.5" fill="#dc2626"/>
+          <!-- Basil Dots -->
+          <circle cx="54" cy="41" r="2" fill="#16a34a"/>
+          <circle cx="66" cy="49" r="2" fill="#16a34a"/>
+          <circle cx="52" cy="58" r="2" fill="#16a34a"/>
+        </svg>`,
+      bandage: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Bandage">
+          <!-- Unrolled Tail -->
+          <path d="M22 62 L58 50 L80 64 L40 76 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Gauze Texture Lines -->
+          <path d="M34 65 L52 59 M42 70 L62 63" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <!-- Cylinder Body -->
+          <path d="M48 24 L82 40 C89 44 86 60 76 62 L44 46 Z" fill="#ffffff" stroke="#64748b" stroke-width="2.2"/>
+          <!-- Front Roll Spiral Face -->
+          <ellipse cx="78" cy="50" rx="11" ry="15" transform="rotate(14 78 50)" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+          <ellipse cx="78" cy="50" rx="7" ry="10" transform="rotate(14 78 50)" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+          <ellipse cx="78" cy="50" rx="3.2" ry="4.5" transform="rotate(14 78 50)" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+          <!-- Back Curve -->
+          <path d="M48 24 C39 27 37 42 44 46" fill="#ffffff" stroke="#64748b" stroke-width="2.2"/>
+        </svg>`,
+      spoon: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Spoon">
+          <!-- Place Mat Background -->
+          <rect x="20" y="14" width="80" height="62" rx="10" fill="#64748b" opacity="0.18" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- Handle -->
+          <path d="M53 48 L88 26 C92 23 96 28 92 32 L58 54 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Spoon Bowl -->
+          <ellipse cx="44" cy="58" rx="16" ry="11" transform="rotate(-32 44 58)" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/>
+          <ellipse cx="44" cy="58" rx="10" ry="6.2" transform="rotate(-32 44 58)" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <!-- Shine -->
+          <path d="M36 59 Q41 53 47 54" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      jam: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Jam">
+          <!-- Jar Body -->
+          <rect x="36" y="27" width="48" height="50" rx="10" fill="#be123c" stroke="#881337" stroke-width="2.4"/>
+          <!-- Glass Highlight -->
+          <rect x="40" y="32" width="7" height="40" rx="3.5" fill="#ffffff" opacity="0.28"/>
+          <!-- Lid -->
+          <rect x="39" y="14" width="42" height="12" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2"/>
+          <line x1="47" y1="15" x2="47" y2="25" stroke="#0284c7" stroke-width="1.5"/>
+          <line x1="56" y1="15" x2="56" y2="25" stroke="#0284c7" stroke-width="1.5"/>
+          <line x1="65" y1="15" x2="65" y2="25" stroke="#0284c7" stroke-width="1.5"/>
+          <line x1="74" y1="15" x2="74" y2="25" stroke="#0284c7" stroke-width="1.5"/>
+          <!-- Label -->
+          <rect x="41" y="40" width="38" height="25" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="60" y="57" text-anchor="middle" fill="#9f1239" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">JAM</text>
+        </svg>`,
+      knife: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Knife">
+          <!-- Blade -->
+          <path d="M14 44 L74 37 L74 52 C52 55 28 52 14 44 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Metallic Shine Line -->
+          <path d="M22 44 L70 40" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <!-- Handle -->
+          <path d="M74 38 L104 37 C109 37 110 49 104 50 L74 49 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <!-- Rivets -->
+          <circle cx="83" cy="43.5" r="2.2" fill="#cbd5e1"/>
+          <circle cx="94" cy="43.5" r="2.2" fill="#cbd5e1"/>
+        </svg>`,
+      pepper: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Pepper">
+          <!-- Wooden Pepper Mill tilted slightly -->
+          <g transform="rotate(-18 60 45)">
+            <!-- Top Knob -->
+            <circle cx="60" cy="14" r="4" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
+            <!-- Top Cap -->
+            <ellipse cx="60" cy="23" rx="11" ry="7" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+            <!-- Tapered Body -->
+            <path d="M51 29 C53 42 52 52 48 64 L72 64 C68 52 67 42 69 29 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <!-- Base Ring -->
+            <rect x="46" y="63" width="28" height="7" rx="3" fill="#92400e" stroke="#451a03" stroke-width="1.8"/>
+            <!-- Wood Highlight -->
+            <path d="M56 33 L54 58" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          </g>
+          <!-- Sprinkled Pepper Dots -->
+          <circle cx="66" cy="75" r="1.8" fill="#1e293b"/>
+          <circle cx="72" cy="79" r="1.6" fill="#334155"/>
+          <circle cx="76" cy="73" r="1.8" fill="#1e293b"/>
+          <circle cx="61" cy="80" r="1.5" fill="#475569"/>
+        </svg>`,
+      cereal: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Cereal">
+          <!-- Cereal Pile -->
+          <ellipse cx="60" cy="36" rx="34" ry="12" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+          <!-- Cereal Flakes / O's -->
+          <circle cx="42" cy="34" r="4" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="52" cy="30" r="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="63" cy="29" r="4" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="74" cy="32" r="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="48" cy="38" r="3.8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="60" cy="37" r="4" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
+          <circle cx="70" cy="38" r="3.8" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
+          <!-- Red Bowl -->
+          <path d="M22 39 C22 68 40 76 60 76 C80 76 98 68 98 39 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.4"/>
+          <!-- Bowl Rim & Base -->
+          <ellipse cx="60" cy="39" rx="38" ry="6.5" fill="none" stroke="#991b1b" stroke-width="2"/>
+          <path d="M44 75 L76 75 L73 80 L47 80 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.8"/>
+          <!-- Gloss -->
+          <path d="M31 48 Q35 61 45 66" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.45"/>
+        </svg>`
+    };
+
+    /* =====================================================================
+       2. CURRICULUM DATA (6 SECTIONS: G, H, I + A, B, C -> TOTAL 33 PTS)
+       ===================================================================== */
+    const DATA = {
+      // UNIT 1: READING & WRITING
+      G: [
+        {
+          id: 'G1', num: 1,
+          question: 'What is the desert like?',
+          options: [
+            'A cold, snowy place.',
+            'A hot, dry place.',
+            'A wet, rainy forest.',
+            'A green, cool park.'
+          ],
+          answer: 1,
+          model: 'B) A hot, dry place.',
+          hint: 'انظر إلى السطر الأول من النص: بمَ وصف الكاتب الصحراء (The desert is a ...)?',
+          explain: 'بحسب السطر الأول: The desert is a hot, dry place (الصحراء مكان حار وجاف).'
+        },
+        {
+          id: 'G2', num: 2,
+          question: 'Who looks after the camels?',
+          options: [
+            'Farmers',
+            'Hunters',
+            'Eagles',
+            'Doctors'
+          ],
+          answer: 0,
+          model: 'A) Farmers',
+          hint: 'ابحث في النص عن عبارة (Camels are looked after by ...).',
+          explain: 'يعتني المزارعون (farmers) بالجمال كما ورد في السطر الرابع.'
+        },
+        {
+          id: 'G3', num: 3,
+          question: 'What eats the beetles at night?',
+          options: [
+            'Camels and horses',
+            'Families and farmers',
+            'Birds and lizards',
+            'Insects and spiders'
+          ],
+          answer: 2,
+          model: 'C) Birds and lizards',
+          hint: 'اقرأ السطر السادس من النص: من الذي يأكل الحشرات والخنافس ليلاً؟ (... eaten by ...)',
+          explain: 'تأكل الطيور والسحالي (birds and lizards) الحشرات والخنافس في الليل.'
+        },
+        {
+          id: 'G4', num: 4,
+          question: "Where is an eagle's nest built?",
+          options: [
+            'Under the sand',
+            'Inside a special park',
+            'Near the water',
+            'On a high rock'
+          ],
+          answer: 3,
+          model: 'D) On a high rock',
+          hint: 'ابحث في السطر السابع عن عبارة (An eagle\'s nest is built ...).',
+          explain: 'يُبنى عش النسر على صخرة عالية (on a high rock) لتكون بيوضه آمنة.'
+        }
+      ],
+      H: [
+        {
+          id: 'H1', num: 1,
+          statement: 'Camels need water every hour.',
+          answer: false,
+          hint: 'هل تحتاج الجمال للماء كل ساعة؟ راجع السطر الثالث حول الرحلات الطويلة بدون ماء.',
+          explain: 'خطأ (False) — لأن النص يقول إنها تقطع رحلات طويلة بدون ماء (without water).'
+        },
+        {
+          id: 'H2', num: 2,
+          statement: 'The desert is cooler at night.',
+          answer: true,
+          hint: 'ابحث في منتصف النص عن عبارة (At night, the desert is ...).',
+          explain: 'صح (True) — ورد في النص حرفياً: At night, the desert is cooler.'
+        },
+        {
+          id: 'H3', num: 3,
+          statement: 'Eagles build their nests on the sand.',
+          answer: false,
+          hint: 'أين يبني النسر عشه؟ هل على الرمل (sand) أم على صخرة عالية (high rock)؟',
+          explain: 'خطأ (False) — عش النسر يُبنى على صخرة عالية (on a high rock) وليس على الرمل.'
+        },
+        {
+          id: 'H4', num: 4,
+          statement: 'Some animals are protected in special parks.',
+          answer: true,
+          hint: 'اقرأ الجملة الأخيرة في النص حول المحميات والحدائق الخاصة (special parks).',
+          explain: 'صح (True) — الكثير من الحيوانات محمية في حدائق خاصة (special parks).'
+        }
+      ],
+      I: [
+        {
+          id: 'I1', num: 1,
+          words: ['are', 'by', 'Insects', 'eaten', 'birds'],
+          answer: 'Insects are eaten by birds',
+          model: 'Insects are eaten by birds.',
+          hint: 'ابدأ بالكلمة التي تبدأ بحرف كبير (Insects) ← ثم الفعل المساعد (are) ← التصريف الثالث (eaten) ← (by birds).',
+          explain: 'جملة مبنية للمجهول: Insects are eaten by birds.'
+        },
+        {
+          id: 'I2', num: 2,
+          words: ["isn't", 'The', 'fed', 'tortoise', 'at night'],
+          answer: "The tortoise isn't fed at night",
+          model: "The tortoise isn't fed at night.",
+          hint: 'ابدأ بـ (The) ثم اسم الحيوان (tortoise) ← النفي (isn\'t) ← الفعل (fed) ← الوقت في النهاية (at night).',
+          explain: "جملة مبنية للمجهول منفية: The tortoise isn't fed at night."
+        },
+        {
+          id: 'I3', num: 3,
+          words: ['where', 'The ocean', 'octopuses', 'is', 'live'],
+          answer: 'The ocean is where octopuses live',
+          model: 'The ocean is where octopuses live.',
+          hint: 'ابدأ بالفاعل ذي الحرف الكبير (The ocean) ← ثم (is) ← (where) ← الكائن والحدث (octopuses live).',
+          explain: 'الترتيب الصحيح: The ocean is where octopuses live.'
+        }
+      ],
+
+      // UNIT 2: LIFESTYLES
+      A: {
+        words: ['bandage', 'knife', 'pizza', 'soap', 'spoon', 'cereal', 'jam', 'pepper'],
+        items: [
+          { id: 'A1', key: 'soap', answer: 'soap', hint: 'نستخدمه لغسل أيدينا بالماء لتنظيفها، ويبدأ بحرف (s).', explain: 'Soap تعني صابون.' },
+          { id: 'A2', key: 'pizza', answer: 'pizza', hint: 'وجبة دائرية شهيرة مغطاة بالجبن وصلصة الطماطم، تبدأ بحرف (p).', explain: 'Pizza تعني بيتزا.' },
+          { id: 'A3', key: 'bandage', answer: 'bandage', hint: 'لفافة بيضاء نضعها على الجروح لحمايتها، تبدأ بحرف (b).', explain: 'Bandage تعني ضمادة طبية.' },
+          { id: 'A4', key: 'spoon', answer: 'spoon', hint: 'أداة طعام نستخدمها لتناول الحساء أو الحبوب، تبدأ بحرف (s).', explain: 'Spoon تعني ملعقة.' },
+          { id: 'A5', key: 'jam', answer: 'jam', hint: 'طعام حلو يُصنع من الفاكهة ويُحفظ في برطمان زجاجي، يبدأ بحرف (j).', explain: 'Jam تعني مربّى.' },
+          { id: 'A6', key: 'knife', answer: 'knife', hint: 'أداة حادة تُستخدم لتقطيع الطعام، وتبدأ بحرف (k) الصامت.', explain: 'Knife تعني سكين.' },
+          { id: 'A7', key: 'pepper', answer: 'pepper', hint: 'نوع من البهارات السوداء نرشه على الطعام، يبدأ بحرف (p).', explain: 'Pepper تعني فلفل.' },
+          { id: 'A8', key: 'cereal', answer: 'cereal', hint: 'حبوب إفطار نأكلها عادةً في وعاء مع الحليب، تبدأ بحرف (c).', explain: 'Cereal تعني حبوب الإفطار.' }
+        ]
+      },
+      B: {
+        words: ['sore', 'pharmacy', 'burn', 'fall over', 'broken', 'medicine'],
+        items: [
+          { id: 'B1', letter: 'a', meaning: 'to hurt with fire or something very hot', answer: 'burn', hint: 'فعل يعني يُحرق أو يتأذى من النار أو شيء ساخن جداً، يبدأ بحرف (b).', explain: 'Burn تعني يحترق / يُحرق.' },
+          { id: 'B2', letter: 'b', meaning: 'in pieces; not working', answer: 'broken', hint: 'صفة تعني مكسور أو متعطل ولا يعمل، تبدأ بحرف (b).', explain: 'Broken تعني مكسور / معطّل.' },
+          { id: 'B3', letter: 'c', meaning: 'painful', answer: 'sore', hint: 'صفة تعني مؤلم (مثل ألم الحلق sore throat)، تبدأ بحرف (s).', explain: 'Sore تعني مؤلم / ملتهب.' },
+          { id: 'B4', letter: 'd', meaning: 'something you take when you are sick', answer: 'medicine', hint: 'ما تتناوله لتشفى عندما تكون مريضاً، يبدأ بحرف (m).', explain: 'Medicine تعني دواء.' },
+          { id: 'B5', letter: 'e', meaning: 'a shop where you buy medicine', answer: 'pharmacy', hint: 'المكان أو المتجر الذي نشتري منه الدواء، يبدأ بحرف (p).', explain: 'Pharmacy تعني صيدلية.' },
+          { id: 'B6', letter: 'f', meaning: 'to fall down to the ground', answer: 'fall over', hint: 'عبارة فعلية من كلمتين تعني يسقط على الأرض.', explain: 'Fall over تعني يسقط أرضاً.' }
+        ]
+      },
+      C: {
+        words: ['fork', 'knee', 'salt', 'finger', 'toe', 'elbow', 'olives', 'strawberries'],
+        items: [
+          { id: 'C1', num: 1, before: 'I eat my salad with a', after: '.', answer: 'fork', hint: 'أداة طعام ذات أسنان نأكل بها السلطة، تبدأ بحرف (f).', explain: 'Fork تعني شوكة.' },
+          { id: 'C2', num: 2, before: 'My', after: 'is in the middle of my leg.', answer: 'knee', hint: 'المفصل الموجود في منتصف الساق، يبدأ بحرف (k) الصامت.', explain: 'Knee تعني ركبة.' },
+          { id: 'C3', num: 3, before: 'I put a little', after: 'on my eggs.', answer: 'salt', hint: 'مادة بيضاء نرش قليلاً منها على البيض لتحسين الطعم (s).', explain: 'Salt تعني ملح.' },
+          { id: 'C4', num: 4, before: 'She wears a ring on her', after: '.', answer: 'finger', hint: 'أين نلبس الخاتم (ring)؟ في إصبع اليد (f).', explain: 'Finger تعني إصبع اليد.' },
+          { id: 'C5', num: 5, before: 'I hurt my big', after: 'when I kicked the ball.', answer: 'toe', hint: 'إصبع القدم الكبير الذي قد يتأذى عند ركل الكرة (t).', explain: 'Toe تعني إصبع القدم.' },
+          { id: 'C6', num: 6, before: 'Your arm bends at the', after: '.', answer: 'elbow', hint: 'المفصل الذي تنثني عنده الذراع، يبدأ بحرف (e).', explain: 'Elbow تعني المِرفَق (الكوع).' },
+          { id: 'C7', num: 7, before: 'Green and black', after: 'are popular in Saudi Arabia.', answer: 'olives', hint: 'ثمار خضراء وسوداء شهيرة جداً في المملكة العربية السعودية (o).', explain: 'Olives تعني زيتون.' },
+          { id: 'C8', num: 8, before: 'Red', after: 'are sweet fruit.', answer: 'strawberries', hint: 'فاكهة حمراء حلوة المذاق، تبدأ بحرف (s).', explain: 'Strawberries تعني فراولة.' }
+        ]
+      }
+    };
+
+    const TOTAL_ITEMS = 33; // 4 + 4 + 3 + 8 + 6 + 8
+
+    /* =====================================================================
+       3. STATE MANAGEMENT
+       ===================================================================== */
+    const state = {
+      // Section G multiple-choice answers: { G1: 0 | 1 | 2 | 3 }
+      mcqG: {},
+      // Section H True/False answers: { H1: true | false }
+      tfH: {},
+      // Section I ordered word indices: { I1: [2, 0, ...], ... }
+      orderI: { I1: [], I2: [], I3: [] },
+      checkedI: {},
+      // Drag-drop sections A, B, C
+      placed: { A: {}, B: {}, C: {} },
+      selectedChip: null,
+      dragging: null,
+      // Instant feedback & hints
+      instantFeedback: true,
+      openHints: {},
+      usedHints: {},
+      // Filter & global flags
+      unitFilter: 'all',
+      isGraded: false,
+      showAnswers: false,
+      soundEnabled: true,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    /* =====================================================================
+       4. WEB AUDIO FEEDBACK (NO EXTERNAL URLS)
+       ===================================================================== */
+    let audioCtx = null;
+    function playTone(freq = 560, duration = 0.08, type = 'sine') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* Ignore audio errors safely */ }
+    }
+
+    function playSuccessChime() {
+      playTone(740, 0.08);
+      setTimeout(() => playTone(940, 0.1), 75);
+    }
+
+    function playErrorBuzz() {
+      playTone(250, 0.13, 'triangle');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+      showToast(state.soundEnabled ? 'تم تشغيل المؤثرات الصوتية' : 'تم كتم الصوت');
+    }
+
+    /* =====================================================================
+       5. TIMER & UNIT FILTER
+       ===================================================================== */
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (!state.isGraded) {
+          state.elapsedSeconds++;
+          document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function filterUnit(target) {
+      state.unitFilter = target;
+      const u1 = document.getElementById('wrapper-unit1');
+      const u2 = document.getElementById('wrapper-unit2');
+
+      if (target === 'all') {
+        u1.classList.remove('hidden');
+        u2.classList.remove('hidden');
+      } else if (target === 'unit1') {
+        u1.classList.remove('hidden');
+        u2.classList.add('hidden');
+      } else {
+        u1.classList.add('hidden');
+        u2.classList.remove('hidden');
+      }
+
+      ['all', 'unit1', 'unit2'].forEach(id => {
+        const btn = document.getElementById(`tab-${id}`);
+        if (id === target) {
+          btn.className = 'unit-tab text-xs font-bold px-2.5 py-1.5 rounded-lg bg-[#206a82] text-white transition';
+        } else {
+          btn.className = 'unit-tab text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 hover:bg-slate-300/80 transition';
+        }
+      });
+    }
+
+    /* =====================================================================
+       6. SHARED UI HELPERS (HINTS, FEEDBACK BANNERS, CHIPS)
+       ===================================================================== */
+    function createHintBtnHTML(sec, itemId) {
+      const isOpen = !!state.openHints[itemId];
+      return `
+        <button type="button"
+          onclick="toggleHint('${sec}', '${itemId}')"
+          title="تلميح بالإجابة"
+          style="font-family: Cairo, sans-serif;"
+          class="no-print hint-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border ${
+            isOpen
+              ? 'bg-amber-200 text-amber-950 border-amber-400'
+              : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+          }">
+          <span>💡</span>
+          <span>تلميح</span>
+        </button>`;
+    }
+
+    function createFeedbackAndHintHTML(item, status) {
+      const parts = [];
+      if (status === 'correct') {
+        parts.push(`
+          <div dir="rtl" style="font-family: Cairo, sans-serif;" class="feedback-banner mt-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-emerald-800 leading-relaxed">
+            <span>✅ أحسنت! إجابة صحيحة.</span>
+            <span class="font-semibold text-emerald-700">${escapeHtml(item.explain)}</span>
+          </div>`);
+      } else if (status === 'wrong') {
+        parts.push(`
+          <div dir="rtl" style="font-family: Cairo, sans-serif;" class="feedback-banner mt-1.5 rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-rose-800 leading-relaxed">
+            <div>❌ ${state.isGraded ? 'إجابة غير صحيحة.' : 'حاول مرة أخرى!'}</div>
+            <div class="text-amber-900 font-semibold mt-0.5">💡 تلميح: ${escapeHtml(item.hint)}</div>
+          </div>`);
+      }
+
+      if (state.openHints[item.id] && status !== 'wrong') {
+        parts.push(`
+          <div dir="rtl" style="font-family: Cairo, sans-serif;" class="hint-box mt-1.5 rounded-xl bg-amber-50 border border-amber-300 px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-amber-900 leading-relaxed">
+            <span>💡 تلميح:</span>
+            <span class="font-semibold">${escapeHtml(item.hint)}</span>
+          </div>`);
+      }
+
+      return parts.join('');
+    }
+
+    function getAvailableWords(sec, allWords) {
+      const used = Object.values(state.placed[sec]);
+      return allWords.filter(w => !used.includes(w));
+    }
+
+    function createChipHTML(sec, word, extraClass = '') {
+      const isSelected = state.selectedChip && state.selectedChip.section === sec && state.selectedChip.word === word;
+      const safeWord = escapeAttr(word);
+      return `
+        <button type="button"
+          draggable="true"
+          ondragstart="handleDragStart(event, '${sec}', '${safeWord}', null)"
+          ondragend="handleDragEnd(event)"
+          onclick="handleChipClick('${sec}', '${safeWord}')"
+          class="drag-chip font-en font-extrabold text-sm px-3.5 py-1.5 rounded-xl border-2 border-[#206a82]/40 bg-white text-[#164e61] shadow-sm ${isSelected ? 'is-selected' : ''} ${extraClass}">
+          ${escapeHtml(word)}
+        </button>`;
+    }
+
+    /* =====================================================================
+       7. RENDERING FUNCTIONS FOR ALL 6 SECTIONS (G, H, I + A, B, C)
+       ===================================================================== */
+    function renderAll() {
+      renderSectionG();
+      renderSectionH();
+      renderSectionI();
+      renderSectionA();
+      renderSectionB();
+      renderSectionC();
+      updateProgress();
+    }
+
+    function renderSectionById(sec) {
+      if (sec === 'G') renderSectionG();
+      else if (sec === 'H') renderSectionH();
+      else if (sec === 'I') renderSectionI();
+      else if (sec === 'A') renderSectionA();
+      else if (sec === 'B') renderSectionB();
+      else if (sec === 'C') renderSectionC();
+    }
+
+    /* ---------- SECTION G (UNIT 1 READING COMPREHENSION - MULTIPLE CHOICE) ---------- */
+    function renderSectionG() {
+      const list = document.getElementById('list-G');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      list.innerHTML = DATA.G.map(item => {
+        const chosen = state.mcqG[item.id];
+        const hasAnswer = chosen !== undefined;
+        const shouldEval = state.isGraded || (state.instantFeedback && hasAnswer);
+        const isCorrect = shouldEval && chosen === item.answer;
+        const isWrong = shouldEval && chosen !== item.answer;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+
+        const optionsHTML = item.options.map((opt, idx) => {
+          const isPicked = chosen === idx;
+          let btnCls = 'bg-white hover:bg-[#f0f9fc] text-slate-700 border-slate-200 hover:border-[#206a82]/50';
+          let badgeCls = 'bg-slate-100 text-slate-600 border-slate-300';
+          let icon = '';
+
+          if (shouldEval) {
+            if (isPicked && idx === item.answer) {
+              btnCls = 'bg-emerald-50 text-emerald-900 border-emerald-500 ring-2 ring-emerald-200';
+              badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+              icon = '<span class="ml-auto text-emerald-600 font-black">✔</span>';
+            } else if (isPicked && idx !== item.answer) {
+              btnCls = 'bg-rose-50 text-rose-900 border-rose-500 ring-2 ring-rose-200';
+              badgeCls = 'bg-rose-600 text-white border-rose-600';
+              icon = '<span class="ml-auto text-rose-600 font-black">✘</span>';
+            } else if (state.isGraded && idx === item.answer) {
+              btnCls = 'bg-emerald-50/70 text-emerald-900 border-emerald-400';
+              badgeCls = 'bg-emerald-500 text-white border-emerald-500';
+              icon = '<span class="ml-auto text-emerald-600 font-black">✔</span>';
+            }
+          } else if (isPicked) {
+            btnCls = 'bg-[#e6f3f7] text-[#164e61] border-[#206a82] ring-2 ring-[#206a82]/20';
+            badgeCls = 'bg-[#206a82] text-white border-[#206a82]';
+          }
+
+          return `
+            <button type="button"
+              onclick="selectMcqG('${item.id}', ${idx})"
+              class="tf-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 font-en font-bold text-sm flex items-center gap-2.5 ${btnCls}">
+              <span class="w-6 h-6 min-w-[24px] rounded-full border text-xs font-extrabold inline-flex items-center justify-center ${badgeCls}">
+                ${letters[idx]}
+              </span>
+              <span class="leading-snug">${escapeHtml(opt)}</span>
+              ${icon}
+            </button>
+          `;
+        }).join('');
+
+        const modelHint = (state.showAnswers || (state.isGraded && isWrong))
+          ? `<div class="mt-1.5 text-xs font-en font-extrabold text-emerald-700">✓ Correct answer: ${escapeHtml(item.model)}</div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-[#fcfdfe] p-4 font-en">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 font-extrabold text-slate-800 text-sm sm:text-base">
+                <span class="w-6 h-6 min-w-[24px] rounded-full bg-[#e6f3f7] text-[#206a82] text-xs inline-flex items-center justify-center">${item.num}</span>
+                <span>${escapeHtml(item.question)}</span>
+              </div>
+              <div class="no-print flex items-center gap-1.5 shrink-0">
+                ${createHintBtnHTML('G', item.id)}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-1 sm:pl-7">
+              ${optionsHTML}
+            </div>
+            <div class="pl-1 sm:pl-7">
+              ${createFeedbackAndHintHTML(item, status)}
+              ${modelHint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- SECTION H (UNIT 1 TRUE / FALSE) ---------- */
+    function renderSectionH() {
+      const list = document.getElementById('list-H');
+      list.innerHTML = DATA.H.map(item => {
+        const chosen = state.tfH[item.id]; // true | false | undefined
+        const hasAnswer = chosen !== undefined;
+        const shouldEval = state.isGraded || (state.instantFeedback && hasAnswer);
+        const isCorrect = shouldEval && chosen === item.answer;
+        const isWrong = shouldEval && chosen !== item.answer;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+
+        const getBtnClass = (val) => {
+          const isPicked = chosen === val;
+          if (shouldEval) {
+            if (isPicked && val === item.answer) return 'bg-emerald-600 text-white border-emerald-700 shadow-sm';
+            if (isPicked && val !== item.answer) return 'bg-rose-600 text-white border-rose-700 shadow-sm';
+            if (state.isGraded && val === item.answer) return 'bg-emerald-50 text-emerald-800 border-emerald-400';
+          } else if (isPicked) {
+            return 'bg-[#206a82] text-white border-[#164e61] shadow-sm';
+          }
+          return 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300';
+        };
+
+        const modelHint = (state.showAnswers || (state.isGraded && isWrong))
+          ? `<div class="mt-1.5 text-xs font-en font-extrabold text-emerald-700">✓ Correct: ${item.answer ? '✔ True' : '✘ False'}</div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-[#fcfdfe] px-4 py-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 font-en font-bold text-sm sm:text-[15px] text-slate-800">
+                <span class="w-6 h-6 min-w-[24px] rounded-full bg-[#e6f3f7] text-[#206a82] text-xs font-extrabold inline-flex items-center justify-center">${item.num}</span>
+                <span>${escapeHtml(item.statement)}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 justify-end">
+                <button type="button" onclick="selectTF('${item.id}', true)"
+                  class="tf-btn px-3.5 py-1.5 rounded-xl border-2 font-en font-extrabold text-xs sm:text-sm ${getBtnClass(true)}">
+                  ✔ True
+                </button>
+                <button type="button" onclick="selectTF('${item.id}', false)"
+                  class="tf-btn px-3.5 py-1.5 rounded-xl border-2 font-en font-extrabold text-xs sm:text-sm ${getBtnClass(false)}">
+                  ✘ False
+                </button>
+                ${createHintBtnHTML('H', item.id)}
+              </div>
+            </div>
+            <div class="sm:pl-8">
+              ${createFeedbackAndHintHTML(item, status)}
+              ${modelHint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- SECTION I (UNIT 1 PUT WORDS IN ORDER) ---------- */
+    function renderSectionI() {
+      const list = document.getElementById('list-I');
+      list.innerHTML = DATA.I.map(item => {
+        const pickedIndices = state.orderI[item.id] || [];
+        const allPlaced = pickedIndices.length === item.words.length;
+        const builtSentence = pickedIndices.map(i => item.words[i]).join(' ');
+        const shouldEval = state.isGraded || !!state.checkedI[item.id] || (state.instantFeedback && allPlaced);
+        const isCorrect = shouldEval && normalizeText(builtSentence) === normalizeText(item.answer);
+        const isWrong = shouldEval && !isCorrect;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+
+        const zoneCls = isCorrect
+          ? 'state-correct'
+          : isWrong
+          ? 'state-wrong'
+          : pickedIndices.length
+          ? 'border-solid border-[#206a82] bg-[#edf7fa]'
+          : 'border-dashed border-slate-300 bg-slate-50';
+
+        const availableButtons = item.words.map((w, idx) => {
+          const isUsed = pickedIndices.includes(idx);
+          return `
+            <button type="button"
+              ${isUsed || state.isGraded ? 'disabled' : ''}
+              onclick="pickOrderWord('${item.id}', ${idx})"
+              class="order-tile font-en font-extrabold text-sm px-3 py-1.5 rounded-xl border-2 ${
+                isUsed
+                  ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                  : 'bg-white text-[#164e61] border-[#206a82]/40 shadow-sm hover:border-[#206a82]'
+              }">
+              ${escapeHtml(w)}
+            </button>
+          `;
+        }).join('');
+
+        const placedButtons = pickedIndices.length
+          ? pickedIndices.map((wordIdx, pos) => `
+              <button type="button"
+                ${state.isGraded ? 'disabled' : ''}
+                onclick="removeOrderWord('${item.id}', ${pos})"
+                title="انقر لإزالة الكلمة"
+                class="order-tile font-en font-extrabold text-sm px-3 py-1 rounded-lg bg-white text-[#164e61] border border-[#206a82]/40 shadow-sm inline-flex items-center gap-1">
+                <span>${escapeHtml(item.words[wordIdx])}</span>
+                ${!state.isGraded ? '<span class="text-xs opacity-45 hover:opacity-100">×</span>' : ''}
+              </button>
+            `).join('') + (allPlaced ? '<span class="font-en font-black text-lg text-slate-700 self-end">.</span>' : '')
+          : '<span class="text-xs text-slate-400 font-semibold">Click the words above in the correct order...</span>';
+
+        const modelHint = (state.showAnswers || (state.isGraded && !isCorrect))
+          ? `<div class="mt-1.5 text-xs font-en font-extrabold text-emerald-700">✓ ${escapeHtml(item.model)}</div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-[#fcfdfe] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 font-en font-bold text-xs sm:text-sm text-slate-500">
+                <span class="w-6 h-6 min-w-[24px] rounded-full bg-[#e6f3f7] text-[#206a82] text-xs font-extrabold inline-flex items-center justify-center">${item.num}</span>
+                <span>${item.words.join(' / ')} .</span>
+              </div>
+              <div class="no-print flex items-center gap-1.5 shrink-0">
+                ${!state.isGraded && pickedIndices.length ? `
+                  <button type="button" onclick="clearOrderItem('${item.id}')"
+                    style="font-family: Cairo, sans-serif;"
+                    class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 transition">
+                    ↺ مسح
+                  </button>` : ''}
+                ${!state.isGraded ? `
+                  <button type="button" onclick="checkOrderItem('${item.id}')"
+                    style="font-family: Cairo, sans-serif;"
+                    class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#e6f3f7] hover:bg-[#d2eaf2] text-[#164e61] border border-[#b4d6e2] transition">
+                    ✓ تحقق
+                  </button>` : ''}
+                ${createHintBtnHTML('I', item.id)}
+              </div>
+            </div>
+
+            <!-- Word Pool -->
+            <div class="flex flex-wrap items-center gap-2 mb-3 pl-1 sm:pl-8">
+              ${availableButtons}
+            </div>
+
+            <!-- Sentence Builder Drop Zone -->
+            <div class="pl-1 sm:pl-8">
+              <div class="min-h-[46px] px-3.5 py-2 rounded-xl border-2 flex flex-wrap items-center gap-2 ${zoneCls}">
+                ${placedButtons}
+                ${shouldEval ? `<span class="ml-auto font-black text-base ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">${isCorrect ? '✔' : '✘'}</span>` : ''}
+              </div>
+              ${createFeedbackAndHintHTML(item, status)}
+              ${modelHint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- SECTION A (UNIT 2 PICTURES) ---------- */
+    function renderSectionA() {
+      const bank = document.getElementById('bank-A');
+      const available = getAvailableWords('A', DATA.A.words);
+      bank.innerHTML = available.length
+        ? available.map(w => createChipHTML('A', w)).join('')
+        : '<span class="text-xs font-bold text-emerald-700" dir="rtl">✓ تم استخدام جميع الكلمات! انقر على أي كلمة داخل الصناديق لإعادتها.</span>';
+
+      const grid = document.getElementById('grid-A');
+      grid.innerHTML = DATA.A.items.map((item, idx) => {
+        const val = state.placed.A[item.id] || '';
+        const shouldEval = state.isGraded || (state.instantFeedback && !!val);
+        const isCorrect = shouldEval && val === item.answer;
+        const isWrong = shouldEval && val !== item.answer;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+        const slotStateClass = isCorrect ? 'state-correct' : isWrong ? 'state-wrong' : val ? 'slot-filled' : 'border-dashed border-slate-300 bg-slate-50/70';
+
+        const modelHint = (state.showAnswers || (state.isGraded && isWrong))
+          ? `<div class="mt-1 text-xs font-en font-extrabold text-emerald-700 text-center">✓ ${item.answer}</div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border-2 border-slate-200 bg-white p-3 flex flex-col items-center justify-between shadow-sm hover:border-[#206a82]/50 transition">
+            <div class="w-full flex justify-between items-center mb-1 gap-1">
+              <span class="text-[11px] font-en font-extrabold text-slate-400">#${idx + 1}</span>
+              <div class="flex items-center gap-1.5">
+                ${isCorrect ? '<span class="text-emerald-600 font-bold text-xs">✔</span>' : isWrong ? '<span class="text-rose-600 font-bold text-xs">✘</span>' : ''}
+                ${createHintBtnHTML('A', item.id)}
+              </div>
+            </div>
+            <div class="my-1">${ILLUSTRATIONS[item.key]}</div>
+            <div
+              onclick="handleSlotClick('A', '${item.id}')"
+              ondragover="handleSlotDragOver(event)"
+              ondragleave="handleSlotDragLeave(event)"
+              ondrop="handleSlotDrop(event, 'A', '${item.id}')"
+              class="drop-slot w-full min-h-[38px] mt-2 px-2 py-1.5 rounded-xl border-2 flex items-center justify-center font-en font-extrabold text-sm ${slotStateClass}">
+              ${val
+                ? `<span draggable="true" ondragstart="handleDragStart(event, 'A', '${escapeAttr(val)}', '${item.id}')" class="flex items-center gap-1.5">
+                     <span>${escapeHtml(val)}</span>
+                     ${!state.isGraded ? '<span class="text-xs opacity-50 hover:opacity-100">×</span>' : ''}
+                   </span>`
+                : `<span class="text-xs text-slate-400 font-semibold">Drop word</span>`}
+            </div>
+            <div class="w-full">${createFeedbackAndHintHTML(item, status)}</div>
+            ${modelHint}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- SECTION B (UNIT 2 MATCH MEANINGS) ---------- */
+    function renderSectionB() {
+      const bank = document.getElementById('bank-B');
+      const available = getAvailableWords('B', DATA.B.words);
+      bank.innerHTML = available.length
+        ? available.map(w => createChipHTML('B', w)).join('')
+        : '<span class="text-xs font-bold text-emerald-700" dir="rtl">✓ تم توصيل جميع الكلمات!</span>';
+
+      const list = document.getElementById('list-B');
+      list.innerHTML = DATA.B.items.map(item => {
+        const val = state.placed.B[item.id] || '';
+        const shouldEval = state.isGraded || (state.instantFeedback && !!val);
+        const isCorrect = shouldEval && val === item.answer;
+        const isWrong = shouldEval && val !== item.answer;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+        const slotStateClass = isCorrect ? 'state-correct' : isWrong ? 'state-wrong' : val ? 'slot-filled' : 'border-dashed border-slate-300 bg-slate-50';
+
+        const modelHint = (state.showAnswers || (state.isGraded && isWrong))
+          ? `<div class="mt-1 text-xs font-en font-extrabold text-emerald-700">✓ Answer: ${item.answer}</div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-[#fcfdfe] p-3.5 flex flex-col gap-2 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 min-w-[28px] rounded-lg bg-[#206a82] text-white font-en font-extrabold text-sm inline-flex items-center justify-center">
+                  ${item.letter}
+                </span>
+                <p class="font-en font-bold text-sm text-slate-700 leading-snug">${item.meaning}</p>
+              </div>
+              <div class="shrink-0">${createHintBtnHTML('B', item.id)}</div>
+            </div>
+            <div class="flex items-center gap-2 pl-9">
+              <div
+                onclick="handleSlotClick('B', '${item.id}')"
+                ondragover="handleSlotDragOver(event)"
+                ondragleave="handleSlotDragLeave(event)"
+                ondrop="handleSlotDrop(event, 'B', '${item.id}')"
+                class="drop-slot flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border-2 flex items-center justify-between font-en font-extrabold text-sm ${slotStateClass}">
+                ${val
+                  ? `<span draggable="true" ondragstart="handleDragStart(event, 'B', '${escapeAttr(val)}', '${item.id}')">${escapeHtml(val)}</span>
+                     <span class="flex items-center gap-1.5">
+                       ${isCorrect ? '<span class="text-emerald-700">✔</span>' : isWrong ? '<span class="text-rose-600">✘</span>' : ''}
+                       ${!state.isGraded ? '<span class="text-xs opacity-50">×</span>' : ''}
+                     </span>`
+                  : `<span class="text-xs text-slate-400 font-semibold">Drag matching word here...</span>`}
+              </div>
+            </div>
+            <div class="pl-9">
+              ${createFeedbackAndHintHTML(item, status)}
+              ${modelHint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- SECTION C (UNIT 2 FILL IN THE BLANKS) ---------- */
+    function renderSectionC() {
+      const bank = document.getElementById('bank-C');
+      const available = getAvailableWords('C', DATA.C.words);
+      bank.innerHTML = available.length
+        ? available.map(w => createChipHTML('C', w)).join('')
+        : '<span class="text-xs font-bold text-emerald-700" dir="rtl">✓ تم إكمال جميع الفراغات!</span>';
+
+      const list = document.getElementById('list-C');
+      list.innerHTML = DATA.C.items.map(item => {
+        const val = state.placed.C[item.id] || '';
+        const shouldEval = state.isGraded || (state.instantFeedback && !!val);
+        const isCorrect = shouldEval && val === item.answer;
+        const isWrong = shouldEval && val !== item.answer;
+        const status = isCorrect ? 'correct' : isWrong ? 'wrong' : null;
+        const slotStateClass = isCorrect ? 'state-correct' : isWrong ? 'state-wrong' : val ? 'slot-filled' : 'border-dashed border-slate-300 bg-slate-50';
+
+        const modelHint = (state.showAnswers || (state.isGraded && isWrong))
+          ? `<span class="ml-2 inline-block text-xs font-en font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">✓ ${item.answer}</span>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200/80 bg-[#fcfdfe] px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-2 font-en font-bold text-sm sm:text-[15px] text-slate-800">
+                <span class="w-6 h-6 min-w-[24px] rounded-full bg-[#e6f3f7] text-[#206a82] text-xs font-extrabold inline-flex items-center justify-center">${item.num}</span>
+                <span>${item.before}</span>
+                <span
+                  onclick="handleSlotClick('C', '${item.id}')"
+                  ondragover="handleSlotDragOver(event)"
+                  ondragleave="handleSlotDragLeave(event)"
+                  ondrop="handleSlotDrop(event, 'C', '${item.id}')"
+                  class="drop-slot inline-flex items-center justify-center min-w-[118px] min-h-[34px] px-3 py-1 rounded-xl border-2 text-sm font-extrabold ${slotStateClass}">
+                  ${val
+                    ? `<span draggable="true" ondragstart="handleDragStart(event, 'C', '${escapeAttr(val)}', '${item.id}')" class="inline-flex items-center gap-1.5">
+                         <span>${escapeHtml(val)}</span>
+                         ${isCorrect ? '<span>✔</span>' : isWrong ? '<span>✘</span>' : ''}
+                         ${!state.isGraded ? '<span class="text-xs opacity-50">×</span>' : ''}
+                       </span>`
+                    : `<span class="text-xs text-slate-400 font-semibold">_____</span>`}
+                </span>
+                <span>${item.after}</span>
+                ${modelHint}
+              </div>
+              <div class="shrink-0">${createHintBtnHTML('C', item.id)}</div>
+            </div>
+            ${createFeedbackAndHintHTML(item, status)}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       8. INTERACTION HANDLERS (G, H, I + DRAG & DROP A, B, C)
+       ===================================================================== */
+    // --- Section G (Multiple Choice) ---
+    function selectMcqG(id, optionIdx) {
+      if (state.isGraded) {
+        showToast('التمرين مصحّح حالياً. اضغط "إعادة" للحل مجدداً.');
+        return;
+      }
+      state.mcqG[id] = optionIdx;
+      const item = DATA.G.find(it => it.id === id);
+      if (state.instantFeedback && item) {
+        if (optionIdx === item.answer) playSuccessChime();
+        else playErrorBuzz();
+      } else {
+        playTone(620, 0.06);
+      }
+      renderSectionG();
+      updateProgress();
+    }
+
+    // --- Section H ---
+    function selectTF(id, val) {
+      if (state.isGraded) {
+        showToast('التمرين مصحّح حالياً. اضغط "إعادة" للحل مجدداً.');
+        return;
+      }
+      state.tfH[id] = val;
+      const item = DATA.H.find(it => it.id === id);
+      if (state.instantFeedback && item) {
+        if (val === item.answer) playSuccessChime();
+        else playErrorBuzz();
+      } else {
+        playTone(620, 0.06);
+      }
+      renderSectionH();
+      updateProgress();
+    }
+
+    // --- Section I ---
+    function pickOrderWord(id, wordIdx) {
+      if (state.isGraded) return;
+      if (state.orderI[id].includes(wordIdx)) return;
+      delete state.checkedI[id];
+      state.orderI[id].push(wordIdx);
+
+      const item = DATA.I.find(it => it.id === id);
+      if (state.instantFeedback && item && state.orderI[id].length === item.words.length) {
+        const built = state.orderI[id].map(i => item.words[i]).join(' ');
+        if (normalizeText(built) === normalizeText(item.answer)) playSuccessChime();
+        else playErrorBuzz();
+      } else {
+        playTone(620, 0.05);
+      }
+
+      renderSectionI();
+      updateProgress();
+    }
+
+    function removeOrderWord(id, pos) {
+      if (state.isGraded) return;
+      delete state.checkedI[id];
+      state.orderI[id].splice(pos, 1);
+      playTone(430, 0.05);
+      renderSectionI();
+      updateProgress();
+    }
+
+    function clearOrderItem(id) {
+      if (state.isGraded) return;
+      delete state.checkedI[id];
+      state.orderI[id] = [];
+      playTone(390, 0.05);
+      renderSectionI();
+      updateProgress();
+    }
+
+    function checkOrderItem(id) {
+      if (state.isGraded) return;
+      const item = DATA.I.find(it => it.id === id);
+      if (!item) return;
+      if (state.orderI[id].length === 0) {
+        showToast('اختر الكلمات لترتيب الجملة أولاً 👆');
+        return;
+      }
+      state.checkedI[id] = true;
+      const built = state.orderI[id].map(i => item.words[i]).join(' ');
+      if (normalizeText(built) === normalizeText(item.answer)) playSuccessChime();
+      else playErrorBuzz();
+      renderSectionI();
+    }
+
+    // --- Drag & Drop + Tap-to-Place for Sections A, B, C ---
+    function handleDragStart(event, section, word, fromSlotId) {
+      if (state.isGraded) {
+        event.preventDefault();
+        return;
+      }
+      state.dragging = { section, word, fromSlotId };
+      event.dataTransfer.setData('text/plain', JSON.stringify(state.dragging));
+      event.dataTransfer.effectAllowed = 'move';
+      event.target.classList.add('is-dragging');
+    }
+
+    function handleDragEnd(event) {
+      event.target.classList.remove('is-dragging');
+      state.dragging = null;
+    }
+
+    function handleSlotDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add('drag-over');
+    }
+
+    function handleSlotDragLeave(event) {
+      event.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleSlotDrop(event, targetSection, targetSlotId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('drag-over');
+      if (state.isGraded) return;
+
+      let payload = state.dragging;
+      if (!payload) {
+        try {
+          payload = JSON.parse(event.dataTransfer.getData('text/plain'));
+        } catch (e) { return; }
+      }
+      if (!payload || payload.section !== targetSection) {
+        showToast('يرجى سحب الكلمة داخل نفس القسم المخصص لها.');
+        return;
+      }
+      placeWordInSlot(targetSection, payload.word, targetSlotId, payload.fromSlotId);
+    }
+
+    function handleBankDragOver(event) {
+      event.preventDefault();
+    }
+
+    function handleBankDrop(event, bankSection) {
+      event.preventDefault();
+      if (state.isGraded || !state.dragging) return;
+      if (state.dragging.section === bankSection && state.dragging.fromSlotId) {
+        delete state.placed[bankSection][state.dragging.fromSlotId];
+        playTone(420, 0.06);
+        renderSectionById(bankSection);
+        updateProgress();
+      }
+    }
+
+    function handleChipClick(section, word) {
+      if (state.isGraded) {
+        showToast('التمرين مصحّح حالياً. اضغط "إعادة" للحل مجدداً.');
+        return;
+      }
+      if (state.selectedChip && state.selectedChip.section === section && state.selectedChip.word === word) {
+        state.selectedChip = null;
+      } else {
+        state.selectedChip = { section, word };
+        playTone(620, 0.05);
+      }
+      renderSectionById(section);
+    }
+
+    function handleSlotClick(section, slotId) {
+      if (state.isGraded) return;
+
+      if (state.selectedChip && state.selectedChip.section === section) {
+        const word = state.selectedChip.word;
+        state.selectedChip = null;
+        placeWordInSlot(section, word, slotId, null);
+        return;
+      }
+
+      if (state.placed[section][slotId]) {
+        delete state.placed[section][slotId];
+        playTone(420, 0.06);
+        renderSectionById(section);
+        updateProgress();
+      } else {
+        showToast('انقر على كلمة من الصندوق أولاً، أو اسحبها مباشرة إلى هنا 👆');
+      }
+    }
+
+    function placeWordInSlot(section, word, targetSlotId, fromSlotId) {
+      const existingWord = state.placed[section][targetSlotId];
+      if (fromSlotId && fromSlotId !== targetSlotId) {
+        if (existingWord) state.placed[section][fromSlotId] = existingWord;
+        else delete state.placed[section][fromSlotId];
+      } else {
+        Object.keys(state.placed[section]).forEach(k => {
+          if (state.placed[section][k] === word) delete state.placed[section][k];
+        });
+      }
+
+      state.placed[section][targetSlotId] = word;
+      state.selectedChip = null;
+
+      if (state.instantFeedback) {
+        const targetItem = DATA[section].items.find(it => it.id === targetSlotId);
+        if (targetItem && targetItem.answer === word) playSuccessChime();
+        else playErrorBuzz();
+      } else {
+        playTone(680, 0.07);
+      }
+
+      renderSectionById(section);
+      updateProgress();
+    }
+
+    // --- Hints & Instant Feedback Mode Toggle ---
+    function toggleHint(section, itemId) {
+      state.openHints[itemId] = !state.openHints[itemId];
+      if (state.openHints[itemId]) {
+        state.usedHints[itemId] = true;
+        playTone(540, 0.06);
+      }
+      renderSectionById(section);
+    }
+
+    function toggleInstantFeedback() {
+      state.instantFeedback = !state.instantFeedback;
+      const btn = document.getElementById('btn-feedback-mode');
+      const label = document.getElementById('feedback-mode-text');
+      if (state.instantFeedback) {
+        label.textContent = 'التغذية الفورية: مفعّلة';
+        btn.className = 'inline-flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-95 transition';
+        showToast('تم تفعيل التغذية الراجعة الفورية مع التلميحات 💡');
+      } else {
+        label.textContent = 'التغذية الفورية: معطّلة';
+        btn.className = 'inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl active:scale-95 transition';
+        showToast('تم إيقاف التغذية الفورية (وضع الاختبار الصامت)');
+      }
+      renderAll();
+    }
+
+    /* =====================================================================
+       9. PROGRESS, GRADING ENGINE & STUDENT LEVEL REPORT
+       ===================================================================== */
+    function updateProgress() {
+      let completed = 0;
+      completed += Object.keys(state.mcqG).length;
+      completed += Object.keys(state.tfH).length;
+      DATA.I.forEach(i => { if ((state.orderI[i.id] || []).length === i.words.length) completed++; });
+      completed += Object.keys(state.placed.A).length;
+      completed += Object.keys(state.placed.B).length;
+      completed += Object.keys(state.placed.C).length;
+
+      const pct = Math.round((completed / TOTAL_ITEMS) * 100);
+      document.getElementById('progress-counter').textContent = `${completed} / ${TOTAL_ITEMS}`;
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/[.,!?]+$/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeAll() {
+      // Ensure both units are visible when grading so the student can review all answers
+      if (state.unitFilter !== 'all') filterUnit('all');
+
+      state.isGraded = true;
+      state.selectedChip = null;
+
+      const scores = {
+        G: { earned: 0, total: 4, titleAr: 'Unit 1 • سؤال G: الفهم القرائي', skillEn: 'Reading Comprehension', tip: 'التدرب على استخراج الكلمات المفتاحية من النص للإجابة بدقة عن أسئلة (What / Who / Where).' },
+        H: { earned: 0, total: 4, titleAr: 'Unit 1 • سؤال H: صح أم خطأ', skillEn: 'Reading Details (True / False)', tip: 'مقارنة كل عبارة بجمل النص للتأكد من التفاصيل الدقيقة قبل اختيار صح أو خطأ.' },
+        I: { earned: 0, total: 3, titleAr: 'Unit 1 • سؤال I: ترتيب الكلمات', skillEn: 'Sentence Word Order', tip: 'البدء بالفاعل ذي الحرف الكبير ثم الفعل المساعد (is / are / isn\'t) ثم التصريف الثالث وتكملة الجملة.' },
+        A: { earned: 0, total: 8, titleAr: 'Unit 2 • سؤال A: المفردات المصورة', skillEn: 'Lifestyles Picture Vocabulary', tip: 'مراجعة أسماء الأطعمة والأدوات اليومية في الوحدة الثانية بالبطاقات المصورة.' },
+        B: { earned: 0, total: 6, titleAr: 'Unit 2 • سؤال B: معاني الكلمات', skillEn: 'Health & Safety Definitions', tip: 'حفظ معاني الكلمات الصحية (pharmacy, medicine, sore, burn, broken, fall over) وربطها بتعريفاتها.' },
+        C: { earned: 0, total: 8, titleAr: 'Unit 2 • سؤال C: إكمال الفراغات', skillEn: 'Vocabulary in Context', tip: 'التركيز على أجزاء الجسم (knee, finger, toe, elbow) وأسماء الأطعمة داخل سياق الجملة.' }
+      };
+
+      DATA.G.forEach(i => { if (state.mcqG[i.id] === i.answer) scores.G.earned++; });
+      DATA.H.forEach(i => { if (state.tfH[i.id] === i.answer) scores.H.earned++; });
+      DATA.I.forEach(i => {
+        const built = (state.orderI[i.id] || []).map(idx => i.words[idx]).join(' ');
+        if (normalizeText(built) === normalizeText(i.answer)) scores.I.earned++;
+      });
+      DATA.A.items.forEach(i => { if (state.placed.A[i.id] === i.answer) scores.A.earned++; });
+      DATA.B.items.forEach(i => { if (state.placed.B[i.id] === i.answer) scores.B.earned++; });
+      DATA.C.items.forEach(i => { if (state.placed.C[i.id] === i.answer) scores.C.earned++; });
+
+      Object.keys(scores).forEach(sec => {
+        const b = document.getElementById(`badge-score-${sec}`);
+        const s = scores[sec];
+        const ratio = s.earned / s.total;
+        b.textContent = `النتيجة: ${s.earned} / ${s.total}`;
+        b.className = `text-xs font-extrabold px-3 py-1 rounded-full ${
+          ratio >= 0.8 ? 'bg-emerald-100 text-emerald-800' :
+          ratio >= 0.5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+        }`;
+      });
+
+      renderAll();
+      renderStudentReport(scores);
+
+      const reportEl = document.getElementById('student-report-section');
+      reportEl.classList.remove('hidden');
+      setTimeout(() => {
+        reportEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+
+    function renderStudentReport(scores) {
+      const totalEarned = Object.values(scores).reduce((acc, s) => acc + s.earned, 0);
+      const pct = Math.round((totalEarned / TOTAL_ITEMS) * 100);
+
+      const navBadge = document.getElementById('navbar-score-badge');
+      navBadge.classList.remove('hidden');
+      navBadge.classList.add('flex');
+      document.getElementById('navbar-score-text').textContent = `${totalEarned} / ${TOTAL_ITEMS}`;
+
+      let levelAr, levelEn, emoji, badgeColor;
+      if (pct >= 90) {
+        levelAr = 'ممتاز — متقن للمهارات';
+        levelEn = 'Excellent (Mastery)';
+        emoji = '🏆';
+        badgeColor = 'text-emerald-700';
+        launchConfetti();
+        playTone(784, 0.14);
+        setTimeout(() => playTone(1046, 0.22), 140);
+      } else if (pct >= 80) {
+        levelAr = 'جيد جداً — أداء متقدم';
+        levelEn = 'Very Good';
+        emoji = '🌟';
+        badgeColor = 'text-teal-700';
+        launchConfetti();
+        playTone(660, 0.15);
+      } else if (pct >= 70) {
+        levelAr = 'جيد — مستوى مطمئن';
+        levelEn = 'Good Progress';
+        emoji = '👍';
+        badgeColor = 'text-sky-700';
+        playTone(580, 0.12);
+      } else if (pct >= 55) {
+        levelAr = 'مقبول — يحتاج مراجعة بسيطة';
+        levelEn = 'Satisfactory';
+        emoji = '📘';
+        badgeColor = 'text-amber-700';
+      } else {
+        levelAr = 'يحتاج إلى دعم وتدريب إضافي';
+        levelEn = 'Needs Extra Practice';
+        emoji = '💪';
+        badgeColor = 'text-rose-700';
+      }
+
+      const studentName = document.getElementById('student-name').value.trim() || 'طالب / طالبة متميز';
+      const studentClass = document.getElementById('student-class').value.trim() || 'غير محدد';
+      document.getElementById('rep-student-info').textContent = `${studentName} (${studentClass})`;
+      document.getElementById('rep-date').textContent = new Date().toLocaleDateString('ar-SA', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      document.getElementById('report-level-pill').innerHTML = `
+        <div class="text-2xl leading-none mb-1">${emoji}</div>
+        <div class="text-sm font-black ${badgeColor}">${levelAr.split('—')[0]}</div>
+      `;
+
+      document.getElementById('rep-total-score').textContent = `${totalEarned} / ${TOTAL_ITEMS}`;
+      document.getElementById('rep-percent').textContent = `(${pct}%)`;
+      document.getElementById('rep-grade-label').textContent = levelAr;
+      document.getElementById('rep-grade-en').textContent = levelEn;
+      document.getElementById('rep-time').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('rep-hints').textContent = `💡 التلميحات المستخدمة: ${Object.keys(state.usedHints).length}`;
+
+      const grid = document.getElementById('rep-skills-grid');
+      const strengths = [];
+      const recommendations = [];
+
+      grid.innerHTML = Object.keys(scores).map(sec => {
+        const s = scores[sec];
+        const spct = Math.round((s.earned / s.total) * 100);
+        let barColor = 'bg-emerald-500';
+        let statusTag = 'متقن ✔';
+        let tagCls = 'bg-emerald-100 text-emerald-800';
+
+        if (spct >= 80) {
+          strengths.push(`إتقان متميز في <strong>${s.titleAr}</strong> بنسبة ${spct}% (${s.earned}/${s.total}).`);
+        } else if (spct >= 55) {
+          barColor = 'bg-amber-500';
+          statusTag = 'جيد — قابل للتطوير';
+          tagCls = 'bg-amber-100 text-amber-800';
+          recommendations.push(`<strong>${s.titleAr}:</strong> ${s.tip}`);
+        } else {
+          barColor = 'bg-rose-500';
+          statusTag = 'يحتاج مراجعة';
+          tagCls = 'bg-rose-100 text-rose-800';
+          recommendations.push(`<strong>${s.titleAr} (${spct}%):</strong> ${s.tip}`);
+        }
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div>
+                <div class="font-extrabold text-sm text-slate-800">${s.titleAr}</div>
+                <div class="text-xs font-en font-bold text-slate-500">${s.skillEn}</div>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${tagCls}">${statusTag}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden my-2">
+              <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${spct}%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>النسبة: <strong class="font-en">${spct}%</strong></span>
+              <span>الدرجة: <strong class="font-en" dir="ltr">${s.earned} / ${s.total}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const stEl = document.getElementById('rep-strengths');
+      stEl.innerHTML = strengths.length
+        ? strengths.map(t => `<li>${t}</li>`).join('')
+        : '<li>بداية مشجعة! استمر في قراءة النص ومراجعة المفردات لتطوير مستواك تدريجياً.</li>';
+
+      const recEl = document.getElementById('rep-recommendations');
+      recEl.innerHTML = recommendations.length
+        ? recommendations.map(t => `<li>${t}</li>`).join('')
+        : '<li>أداء رائع وشامل في القراءة والكتابة ومفردات الوحدة الثانية! واصل هذا التميز.</li>';
+    }
+
+    /* =====================================================================
+       10. MODEL ANSWERS, RESET MODAL & UTILITIES
+       ===================================================================== */
+    function toggleModelAnswers() {
+      state.showAnswers = !state.showAnswers;
+      document.getElementById('answers-btn-text').textContent = state.showAnswers ? 'إخفاء الإجابات' : 'الإجابات النموذجية';
+      renderAll();
+      showToast(state.showAnswers ? 'تم إظهار الإجابات النموذجية أسفل الأسئلة' : 'تم إخفاء الإجابات النموذجية');
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state.mcqG = {};
+      state.tfH = {};
+      state.orderI = { I1: [], I2: [], I3: [] };
+      state.checkedI = {};
+      state.placed = { A: {}, B: {}, C: {} };
+      state.selectedChip = null;
+      state.openHints = {};
+      state.usedHints = {};
+      state.isGraded = false;
+      state.showAnswers = false;
+      state.elapsedSeconds = 0;
+
+      document.getElementById('answers-btn-text').textContent = 'الإجابات النموذجية';
+      document.getElementById('timer-display').textContent = '00:00';
+      document.getElementById('navbar-score-badge').classList.add('hidden');
+      document.getElementById('navbar-score-badge').classList.remove('flex');
+      document.getElementById('student-report-section').classList.add('hidden');
+
+      const defaultTotals = { G: '4 درجات', H: '4 درجات', I: '3 درجات', A: '8 درجات', B: '6 درجات', C: '8 درجات' };
+      Object.keys(defaultTotals).forEach(sec => {
+        const b = document.getElementById(`badge-score-${sec}`);
+        b.textContent = defaultTotals[sec];
+        b.className = 'text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full';
+      });
+
+      closeResetModal();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('تمت إعادة تعيين التمرين بنجاح ✨');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#206a82', '#a93b45', '#10b981', '#f59e0b', '#38bdf8', '#a855f7'];
+      const particles = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.4,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2.4,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 8
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 140) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // Boot Application
+    window.onload = function () {
+      renderAll();
+      startTimer();
+    };
+  </script>
+</body>
+</html>
